@@ -49,6 +49,10 @@ const OrdersModule = (() => {
 
     bindEvents();
     refresh();
+
+    // Deep link: #/orders?view=ORD-1004 opens that order straight away.
+    const viewId = params && params.get('view');
+    if (viewId) openDetail(viewId.toUpperCase());
   }
 
   function bindEvents() {
