@@ -252,7 +252,9 @@ const ProductService = (() => {
     return getAll()
       .filter((p) => {
         if (category !== 'all' && p.category !== category) return false;
-        if (status !== 'all' && getStockStatus(p) !== status) return false;
+        // "attention" = anything that needs restocking (low or out).
+        if (status === 'attention' && getStockStatus(p) === 'ok') return false;
+        if (!['all', 'attention'].includes(status) && getStockStatus(p) !== status) return false;
         if (!term) return true;
         return [p.name, p.sku, p.category].some((field) => field.toLowerCase().includes(term));
       })
