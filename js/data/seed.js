@@ -62,7 +62,11 @@ const SeedData = (() => {
     d.setDate(d.getDate() - daysAgo);
     d.setHours(hour, minute, 0, 0);
     // Keep "today" timestamps in the past so nothing appears to be in the future.
-    if (d.getTime() > Date.now()) return new Date(Date.now() - (60 - minute) * 60 * 1000).toISOString();
+    // Earlier hours stay earlier, so the order of events is preserved.
+    if (d.getTime() > Date.now()) {
+      const minutesAgo = Math.max(5, 150 - hour * 6 - minute / 10);
+      return new Date(Date.now() - minutesAgo * 60 * 1000).toISOString();
+    }
     return d.toISOString();
   }
 

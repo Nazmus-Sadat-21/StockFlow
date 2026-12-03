@@ -87,6 +87,7 @@
 .dash-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
   gap: 20px;
 }
 
@@ -708,4 +709,9 @@
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 0.86rem;
+}
+
+a.status-list__item {
+  color: inherit;
+  text-decoration: none;
 }
