@@ -1,0 +1,265 @@
+/* ==========================================================================
+   base.css — design tokens, reset and typography
+   Palette idea: a stockroom. Slate-ink shelving, cool concrete floor,
+   and amber shelf labels for the one thing you should press.
+   ========================================================================== */
+
+:root {
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+
+  /* Surfaces */
+  --bg: #eceff3;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --surface-3: #e5e9ee;
+  --line: #d8dee5;
+  --line-strong: #bdc6d1;
+
+  /* Text */
+  --text: #1a2330;
+  --text-2: #465366;
+  --muted: #687586;
+
+  /* Sidebar (the "shelving") */
+  --rail: #1d2836;
+  --rail-hover: #263345;
+  --rail-active: #2d3c50;
+  --rail-text: #c8d1dc;
+  --rail-muted: #8594a6;
+
+  /* Amber shelf-label accent */
+  --accent: #f2b33d;
+  --accent-hover: #e5a224;
+  --accent-ink: #2a1c00;
+  --accent-soft: #fdf0d5;
+
+  /* Status (always paired with an icon + label) */
+  --ok: #2b7a4b;
+  --ok-soft: #e2f1e8;
+  --warn: #9a5b00;
+  --warn-soft: #fcefd8;
+  --danger: #bf3a2b;
+  --danger-soft: #fbe5e2;
+  --info: #2c6398;
+  --info-soft: #e2ecf6;
+  --violet: #66499c;
+  --violet-soft: #ede7f6;
+
+  --chart: #3b6e9e;
+  --chart-muted: #c9d6e3;
+  --link: #275f99;
+  --focus: #2c6398;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-pop: 0 14px 36px rgba(18, 28, 42, 0.18), 0 2px 6px rgba(18, 28, 42, 0.08);
+
+  --sidebar-w: 232px;
+  --topbar-h: 60px;
+  --content-max: 1320px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #121922;
+  --surface: #19222e;
+  --surface-2: #1f2a37;
+  --surface-3: #283544;
+  --line: #2c3948;
+  --line-strong: #3d4d60;
+
+  --text: #e5eaf0;
+  --text-2: #b4bfcc;
+  --muted: #8a98a9;
+
+  --rail: #0f151d;
+  --rail-hover: #18212c;
+  --rail-active: #1f2a37;
+  --rail-text: #c2ccd7;
+  --rail-muted: #7d8b9c;
+
+  --accent: #f2b33d;
+  --accent-hover: #f6c15e;
+  --accent-ink: #241800;
+  --accent-soft: #3a2e14;
+
+  --ok: #5cbf86;
+  --ok-soft: #173426;
+  --warn: #f0b44c;
+  --warn-soft: #3a2c12;
+  --danger: #f07a6b;
+  --danger-soft: #3d1f1c;
+  --info: #79aee0;
+  --info-soft: #1a2d42;
+  --violet: #b79be6;
+  --violet-soft: #2c2340;
+
+  --chart: #6fa3d6;
+  --chart-muted: #2f4154;
+  --link: #8ab8e6;
+  --focus: #8ab8e6;
+
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-small {
+  font-size: 0.86rem;
+}
+
+.mono {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Focus & motion ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Icons (inline SVG sprite) ---------- */
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 15px;
+  height: 15px;
+}
+
+.icon--lg {
+  width: 28px;
+  height: 28px;
+}
