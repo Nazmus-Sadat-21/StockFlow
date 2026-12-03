@@ -1,0 +1,11 @@
+{
+  "name": "stockflow",
+  "version": "1.0.0",
+  "description": "StockFlow – Smart Inventory & Order Management System (vanilla HTML, CSS, JavaScript)",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/business-rules.test.js",
+    "start": "npx --yes serve . -l 5500"
+  },
+  "license": "MIT"
+}
