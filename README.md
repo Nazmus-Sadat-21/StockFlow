@@ -8,8 +8,6 @@ Built with plain HTML5, CSS3 and vanilla JavaScript (ES6+). Data lives in LocalS
 - **Use cases:** [docs/USE_CASES.md](docs/USE_CASES.md)
 - **AI usage report:** [AI_USAGE.md](AI_USAGE.md)
 
-![Dashboard](docs/screenshots/dashboard-light.png)
-
 ---
 
 ## Contents
@@ -21,9 +19,8 @@ Built with plain HTML5, CSS3 and vanilla JavaScript (ES6+). Data lives in LocalS
 5. [How it works](#how-it-works)
 6. [Testing](#testing)
 7. [Deployment](#deployment)
-8. [Screenshots](#screenshots)
-9. [Design notes](#design-notes)
-10. [Known limitations](#known-limitations)
+8. [Design notes](#design-notes)
+9. [Known limitations](#known-limitations)
 
 ---
 
@@ -174,8 +171,7 @@ StockFlow/
 │   └── app.js                 Start-up
 ├── tests/business-rules.test.js
 ├── docs/
-│   ├── USE_CASES.md
-│   └── screenshots/
+│   └── USE_CASES.md
 ├── assets/                    Logo and favicon
 ├── README.md
 └── AI_USAGE.md
@@ -219,7 +215,7 @@ The service files are loaded into a Node `vm` sandbox with a fake LocalStorage, 
 - the CSV parser (quotes, commas, escaped quotes), and import preview/commit
 - demo data is consistent (every product's stock equals the sum of its movements)
 
-**Manual / browser** checks are listed in [AI_USAGE.md](AI_USAGE.md#4-how-the-code-was-tested). These include a click-through smoke test of the real UI in headless Chrome and screenshots at 390px, 820px and 1440px in both themes.
+**Manual / browser** checks are listed in [AI_USAGE.md](AI_USAGE.md#4-how-the-code-was-tested). These include a click-through smoke test of the real UI in headless Chrome at 390px, 820px and 1440px in both themes.
 
 ---
 
@@ -233,23 +229,6 @@ The service files are loaded into a Node `vm` sandbox with a fake LocalStorage, 
 
 ### Netlify / Vercel
 Drag the project folder into Netlify Drop, or import the repo with no build command and `.` as the publish directory.
-
----
-
-## Screenshots
-
-| | |
-|---|---|
-| ![Dashboard, light](docs/screenshots/dashboard-light.png) | ![Dashboard, dark](docs/screenshots/dashboard-dark.png) |
-| Dashboard | Dashboard in dark mode |
-| ![Products](docs/screenshots/products.png) | ![Inventory](docs/screenshots/inventory.png) |
-| Products | Inventory stock levels |
-| ![Stock history](docs/screenshots/stock-history.png) | ![Orders](docs/screenshots/orders.png) |
-| Adjustment history | Orders |
-| ![Order detail](docs/screenshots/order-detail.png) | ![Activity log](docs/screenshots/activity-log.png) |
-| Order detail with status timeline | Activity log (dark) |
-| ![Settings](docs/screenshots/settings.png) | ![Mobile and tablet](docs/screenshots/responsive-mobile-tablet.png) |
-| Settings | Mobile (390px) and tablet (820px) |
 
 ---
 
